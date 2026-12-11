@@ -187,12 +187,89 @@
       box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
     }
   </style>
+  <script>
+    function submitinfo() {
+      var name = document.getElementById("name").value;
+      var major = document.getElementById("major").value;
+
+      if (name === "" || major === "") {
+        alert("Masih kosong itu kawan ");
+      } else {
+        document.getElementById("infoOutput").innerHTML = "Hello " + name + " From " + major + ".";
+      }
+    }
+    
+    function showGrade() {
+      var grade = document.getElementById("grade").value;
+      document.getElementById("gradeOutput").innerHTML = "Your current grade is: " + grade;
+    }
+
+    function genderColor() {
+      var femaleRadio = document.getElementById("female");
+      var maleRadio = document.getElementById("male");
+      var femaleLabel = document.getElementById("femaleLabel");
+      var maleLabel = document.getElementById("maleLabel");
+
+      if (femaleRadio.checked) {
+        femaleLabel.style.backgroundColor ="pink";
+        maleLabel.style.backgroundColor = "transparent";
+      } else if (maleRadio.checked) {
+        maleLabel.style.backgroundColor = "blue";
+        femaleLabel.style.backgroundColor = "transparent";
+      }
+    }
+
+    function changeUnderLineColor() {
+      var title = document.getElementById("projectTitle");
+
+      if (title.style.borderBottomColor === "red") {
+        title.style.borderBottomColor = "blue";
+      } else {
+        title.style.borderBottomColor = "red";
+      }
+    }
+
+    function count() {
+      var text = document.getElementById("comments").value;
+      document.getElementById("charOutput").innerHTML = "Characters typed: " + text.length;
+    }
+
+    function whatDay() {
+      var d = "";
+      if (document.getElementById("mon").checked) d = "Monday";
+      else if (document.getElementById("tue").checked) d = "Tuesday";
+      else if (document.getElementById("wed").checked) d = "Wednesday";
+      else if (document.getElementById("thu").checked) d = "Thursday";
+      else if (document.getElementById("fri").checked) d = "Friday";
+
+      document.getElementById("dayOutput").innerHTML = "You selected " + d + "!";
+    }
+
+    function howsSemester() {
+      var sem = document.getElementById("semester").value;
+      document.getElementById("semesterOutput").innerHTML = "Your semester evaluation: " + sem;
+    }
+
+    function subject() {
+      var text = "";
+      if (document.getElementById("web").checked) text += "Web ";
+      if (document.getElementById("python").checked) text += "Python ";
+      if (document.getElementById("english").checked) text += "English ";
+      if (document.getElementById("math").checked) text += "Math ";
+
+      if (text !== "") {
+        document.getElementById("classOutput").innerHTML = "You selected <b>" + text + "</b>subject.";
+      } else {
+        document.getElementById("classOutput").innerHTML = "";
+      }
+    }
+  </script>
 </head>
 <body>
 
   <main id="top">
     <header>
-      <h1>CSS PROJECT</h1>
+      <h1 id="projectTitle" onclick="changeUnderLineColor()">CSS PROJECT</h1>
     </header>
 
     <form class="top-bar">
@@ -202,7 +279,9 @@
       <label for="major">Major :</label>
       <input type="text" id="major" name="major">
 
-      <button type="submit" class="btn-blue">Submit your Information</button>
+      <button type="button" class="btn-blue" onclick="submitinfo()">Submit your Information</button>
+      
+      <p id="infoOutput"></p>
     </form>
 
     <section class="survey-banner">
@@ -221,22 +300,22 @@
 
         <p>
           <label>Gender :</label>
-          <input type="radio" id="female" name="gender" value="female">
-          <label for="female" class="normal-label">Female</label>
+          <input type="radio" id="female" name="gender" value="female" onclick="genderColor()">
+          <label for="female" id="femaleLabel" class="normal-label">Female</label>
           
-          <input type="radio" id="male" name="gender" value="male">
-          <label for="male" class="normal-label">Male</label>
+          <input type="radio" id="male" name="gender" value="male" onclick="genderColor()">
+          <label for="male" id="maleLabel" class="normal-label">Male</label>
         </p>
-
         <p>
           <label for="grade">Grade :</label>
-          <select id="grade" name="grade">
-            <option value="freshman">Freshman</option>
-            <option value="sophomore">Sophomore</option>
-            <option value="junior">Junior</option>
-            <option value="senior">Senior</option>
+          <select id="grade" name="grade" onchange="showGrade()">
+            <option value="Freshman">Freshman</option>
+            <option value="Sophomore">Sophomore</option>
+            <option value="Junior">Junior</option>
+            <option value="Senior">Senior</option>
           </select>
         </p>
+        <p id="gradeOutput"></p>
       </fieldset>
 
       <fieldset class="questions-box">
@@ -244,7 +323,7 @@
 
         <p>
           <label for="semester">How is your semester going?</label>
-          <select id="semester" name="semester">
+          <select id="semester" name="semester" onchange="howsSemester()">
             <option value="best">Best</option>
             <option value="good">Good</option>
             <option value="okay">Okay</option>
@@ -254,41 +333,47 @@
 
         <p>
           <label class="block-label">What class are you struggling with?</label>
-          <input type="checkbox" id="web" name="class" value="web">
+          <input type="checkbox" id="web" name="class" value="web" onclick="subject()">
           <label for="web" class="normal-label">Web</label>
 
-          <input type="checkbox" id="python" name="class" value="python">
+          <input type="checkbox" id="python" name="class" value="python" onclick="subject()">
           <label for="python" class="normal-label">Python</label>
 
-          <input type="checkbox" id="english" name="class" value="english">
+          <input type="checkbox" id="english" name="class" value="english" onclick="subject()">
           <label for="english" class="normal-label">English</label>
 
-          <input type="checkbox" id="math" name="class" value="math">
+          <input type="checkbox" id="math" name="class" value="math" onclick="subject()">
           <label for="math" class="normal-label">Math</label>
         </p>
 
         <p>
           <label class="block-label">What day do you like the most?</label>
-          <input type="radio" id="mon" name="day" value="monday">
+          
+          <input type="radio" id="mon" name="day" value="monday" onclick="whatDay()">
           <label for="mon" class="normal-label">Monday</label>
 
-          <input type="radio" id="tue" name="day" value="tuesday">
+          <input type="radio" id="tue" name="day" value="tuesday" onclick="whatDay()">
           <label for="tue" class="normal-label red-text">Tuesday</label>
 
-          <input type="radio" id="wed" name="day" value="wednesday">
+          <input type="radio" id="wed" name="day" value="wednesday" onclick="whatDay()">
           <label for="wed" class="normal-label red-text">Wednesday</label>
 
-          <input type="radio" id="thu" name="day" value="thursday">
+          <input type="radio" id="thu" name="day" value="thursday" onclick="whatDay()">
           <label for="thu" class="normal-label">Thursday</label>
 
-          <input type="radio" id="fri" name="day" value="friday">
+          <input type="radio" id="fri" name="day" value="friday" onclick="whatDay()">
           <label for="fri" class="normal-label">Friday</label>
         </p>
 
         <p>
           <label for="comments" class="block-label">Comments</label>
-          <textarea id="comments" name="comments" rows="4" cols="35"></textarea>
+          <textarea id="comments" name="comments" rows="4" cols="35" onkeyup="count()"></textarea>
         </p>
+
+        <p id="charOutput"></p>
+        <p id="dayOutput"></p>
+        <p id="semesterOutput"></p>
+        <p id="classOutput"></p>
       </fieldset>
 
       <footer>
